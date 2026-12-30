@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>失重钟楼 · 最后一分钟</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+ <canvas id="scene" aria-label="失重钟楼"></canvas>
+ <canvas id="hud" aria-hidden="true"></canvas>
+ <div id="ui"></div>
+ <div id="top"></div>
+ <div id="toast" role="status" hidden></div>
+ <div id="loader">
+  <div id="watch"><i></i><b></b></div><h1>失重钟楼</h1><p id="loadmsg">正在给钟楼上弦</p>
+  <div id="oops" hidden><button onclick="location.reload()">重新打开</button></div>
+ </div>
+ <script>
+ window.bellFail=e=>{
+   let panel=document.querySelector('#loader');if(!panel)return;
+   panel.hidden=false;document.querySelector('#loadmsg').textContent=typeof e==='string'?e:'游戏没能正常启动。可用同目录的「浏览器备用」打开。';
+   document.querySelector('#oops').hidden=false
+ };
+ window.addEventListener('error',e=>{if(!window.__app)window.bellFail(e)});
+ import('./main.mjs').catch(e=>{console.error(e);window.bellFail(e)});
+ </script>
+</body>
+</html>
