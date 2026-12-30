@@ -1,0 +1,12 @@
+{
+  "name": "weightless-clocktower",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node post/relay.cjs --open",
+    "test": "node test/playthrough.mjs && node test/rescue.mjs",
+    "build": "zsh build.sh"
+  }
+}
